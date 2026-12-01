@@ -38,3 +38,5 @@ data/
 *.sqlite*
 reference.html
 reference.css
+
+release/

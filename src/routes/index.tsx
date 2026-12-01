@@ -237,6 +237,8 @@ function HomePage() {
             <div className="property-gallery" aria-label="Fotografías de la casa">
               {propertyGallery.map((group) => <PropertyGalleryCard key={group.title} {...group} />)}
             </div>
+          </div>
+          <div className="amenity-strip" role="region" aria-label="Comodidades de la casa" tabIndex={0}>
             <div className="amenity-grid">
               {amenities.map(({ icon: Icon, title, detail }, index) => (
                 <article className="amenity-item" key={title}>
@@ -247,6 +249,8 @@ function HomePage() {
                 </article>
               ))}
             </div>
+          </div>
+          <div className="section-shell">
             <div className="house-details-strip">
               <span className="details-symbol"><House aria-hidden="true" /></span>
               <div><strong>Más espacio para compartir</strong><p>2 habitaciones con 4 camas y baño completo privado cada una, más un baño social.</p></div>
