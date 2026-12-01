@@ -2,7 +2,7 @@ import nodemailer from "nodemailer";
 import type { ReservationInquiry } from "./reservation-rules";
 
 export const reservationRecipients = {
-  to: "info@garciatropicalhouses.com",
+  to: "contacto@garciatropicalhouses.com",
   bcc: "florgarcia0406@gmail.com",
 };
 
@@ -23,7 +23,7 @@ export function createMailTransport() {
 
 export function reservationEmail(data: ReservationInquiry, id: string) {
   return {
-    from: { name: "Garcia's Tropical House", address: process.env["SMTP_FROM"] || process.env["SMTP_USER"] || "info@garciatropicalhouses.com" },
+    from: { name: "Garcia's Tropical House", address: process.env["SMTP_FROM"] || process.env["SMTP_USER"] || "contacto@garciatropicalhouses.com" },
     ...reservationRecipients,
     replyTo: data.email,
     subject: `Nueva solicitud de reserva · ${data.arrivalDate} / ${data.departureDate}`,

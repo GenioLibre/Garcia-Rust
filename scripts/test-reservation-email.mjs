@@ -6,7 +6,7 @@ try {
   console.log("Conexión y autenticación SMTP verificadas.");
   if (process.argv.includes("--send")) {
     await sendReservationEmail({
-      fullName: "PRUEBA TÉCNICA — no es una reserva", email: "info@garciatropicalhouses.com",
+      fullName: "PRUEBA TÉCNICA — no es una reserva", email: "contacto@garciatropicalhouses.com",
       phone: "No aplica", arrivalDate: "2099-01-01", departureDate: "2099-01-02",
       guests: 1, message: "Prueba del envío de notificaciones a info con copia oculta a Flor.",
     }, `PRUEBA-${Date.now()}`);

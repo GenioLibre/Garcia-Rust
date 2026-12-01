@@ -18,8 +18,8 @@ describe("Reservation email", () => {
     });
     const result = await transport.sendMail(reservationEmail(inquiry, "test-id"));
     const message = result.message.toString();
-    expect(result.envelope.to).toEqual(["info@garciatropicalhouses.com", "florgarcia0406@gmail.com"]);
-    expect(message).toContain("To: info@garciatropicalhouses.com");
+    expect(result.envelope.to).toEqual(["contacto@garciatropicalhouses.com", "florgarcia0406@gmail.com"]);
+    expect(message).toContain("To: contacto@garciatropicalhouses.com");
     expect(message).toContain("Reply-To: guest@example.com");
     expect(message).not.toMatch(/^Bcc:/mi);
     expect(message).not.toContain("florgarcia0406@gmail.com");
@@ -32,7 +32,7 @@ describe("Reservation email", () => {
   it("does not report success when SMTP rejects the hidden recipient", async () => {
     vi.stubEnv("SMTP_HOST", "smtp.example.com"); vi.stubEnv("SMTP_USER", "sender@example.com"); vi.stubEnv("SMTP_PASS", "test-only");
     const transport = nodemailer.createTransport({ streamTransport: true });
-    vi.spyOn(transport, "sendMail").mockResolvedValue({ accepted: ["info@garciatropicalhouses.com"], rejected: ["florgarcia0406@gmail.com"] } as never);
+    vi.spyOn(transport, "sendMail").mockResolvedValue({ accepted: ["contacto@garciatropicalhouses.com"], rejected: ["florgarcia0406@gmail.com"] } as never);
     vi.spyOn(nodemailer, "createTransport").mockReturnValue(transport as never);
     await expect(sendReservationEmail(inquiry, "test-id")).rejects.toThrow("both reservation recipients");
   });

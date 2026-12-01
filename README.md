@@ -22,7 +22,7 @@ El formulario valida en cliente y servidor y guarda las solicitudes en SQLite me
 
 En producción configura **RESERVATIONS_DB_PATH** en las variables de entorno de la aplicación cPanel; por ejemplo `/home/garciatropical/data/reservations.sqlite`. La ruta debe ser absoluta, privada, escribible por la aplicación y estar fuera de `public_html`, del repositorio y de `.output`. Sin esta configuración, el formulario muestra error y no indica éxito. Respalda este archivo como parte de las copias de seguridad del servidor.
 
-El propietario puede consultar/exportar las solicitudes desde el servidor con `npm run reservations:export`, usando la misma variable de entorno. Produce JSON con los datos de contacto; guárdalo en un lugar privado. Cada solicitud guardada genera un aviso a info@garciatropicalhouses.com con CCO a florgarcia0406@gmail.com. Responder al aviso dirige la respuesta al huésped. Si SMTP falla, la solicitud permanece guardada, se registra su referencia y el formulario informa del fallo de notificación; no hay reintentos automáticos.
+El propietario puede consultar/exportar las solicitudes desde el servidor con `npm run reservations:export`, usando la misma variable de entorno. Produce JSON con los datos de contacto; guárdalo en un lugar privado. Cada solicitud guardada genera un aviso a contacto@garciatropicalhouses.com con CCO a florgarcia0406@gmail.com. Responder al aviso dirige la respuesta al huésped. Si SMTP falla, la solicitud permanece guardada, se registra su referencia y el formulario informa del fallo de notificación; no hay reintentos automáticos.
 
 Los registros del proveedor anterior no se migran automáticamente. Deben exportarse e importarse aparte antes de cerrar la cuenta anterior.
 
@@ -34,7 +34,7 @@ Los cambios de esta copia local no publican ni desconectan integraciones externa
 
 ## Correo SMTP en cPanel
 
-Configuración confirmada para esta cuenta: `SMTP_HOST=mail.garciatropicalhouses.com`, `SMTP_PORT=465`, `SMTP_USER=contacto@garciatropicalhouses.com` y `SMTP_FROM=contacto@garciatropicalhouses.com`. Define `SMTP_PASS` directamente en cPanel con la contraseña de ese buzón. Los destinatarios permanecen en info@garciatropicalhouses.com y CCO florgarcia0406@gmail.com.
+Configuración confirmada para esta cuenta: `SMTP_HOST=mail.garciatropicalhouses.com`, `SMTP_PORT=465`, `SMTP_USER=contacto@garciatropicalhouses.com` y `SMTP_FROM=contacto@garciatropicalhouses.com`. Define `SMTP_PASS` directamente en cPanel con la contraseña de ese buzón. Los destinatarios permanecen en contacto@garciatropicalhouses.com y CCO florgarcia0406@gmail.com.
 
 Configura SMTP_HOST, SMTP_PORT (465 con TLS o 587 con STARTTLS), SMTP_USER, SMTP_PASS y SMTP_FROM en las variables de entorno de la aplicación Node. Usa los datos de la cuenta emisora en cPanel → Cuentas de correo → Connect Devices / Configurar cliente de correo. No supongas el hostname: copia el servidor saliente que indique cPanel. SMTP_FROM debe ser una dirección autorizada para esa cuenta. Nunca pongas la contraseña en Git.
 

@@ -316,7 +316,7 @@ function HomePage() {
                 <p>¿Prefieres conversar directamente?</p>
                 <a href="tel:+50376643096"><Phone aria-hidden="true" /> El Salvador · +503 7664-3096</a>
                 <a href="tel:+17148355090"><Phone aria-hidden="true" /> Estados Unidos · +1 (714) 835-5090</a>
-                <a href="mailto:florgarcia0406@gmail.com"><Mail aria-hidden="true" /> florgarcia0406@gmail.com</a>
+                <a href="mailto:contacto@garciatropicalhouses.com"><Mail aria-hidden="true" /> contacto@garciatropicalhouses.com</a>
               </div>
             </div>
             <form className="reservation-form" onSubmit={handleReservationSubmit} noValidate>
